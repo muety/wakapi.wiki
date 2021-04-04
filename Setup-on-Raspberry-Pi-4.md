@@ -1,8 +1,5 @@
 Contributed by [@nck974](https://github.com/nck974) in [#150](https://github.com/muety/wakapi/issues/150).
 
-# Setup on Raspberry Pi 4
-
-
 ## Setup
 ```bash
 # Installing go for example in /usr/local/go
