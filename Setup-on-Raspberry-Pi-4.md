@@ -28,8 +28,6 @@ cd wakapi
 
 ## Compile
 ```bash
-go get github.com/markbates/pkger/cmd/pkger
-go generate
 go build -o wakapi
 cp config.default.yml config.yml
 vim config.yml # setup your config
