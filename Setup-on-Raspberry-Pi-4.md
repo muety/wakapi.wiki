@@ -76,7 +76,6 @@ kill <give_here_pid>
 # Download and reset to remove problems with go.sum
 git reset --hard
 git pull
-go generate
 go build
 # Start again
 nohup ./wakapi > nohuput.out &
