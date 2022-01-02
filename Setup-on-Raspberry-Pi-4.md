@@ -5,9 +5,8 @@ Contributed by [@nck974](https://github.com/nck974) in [#150](https://github.com
 # Installing go for example in /usr/local/go
 apt install build-essential
 export GO111MODULE=on
-go get github.com/markbates/pkger/cmd/pkger
 wget https://golang.org/dl/go1.16.linux-armv6l.tar.gz
-# or newest arm version from https://golang.org/dl/
+# or newest golang arm version from https://golang.org/dl/
 tar xvf go1.16.linux-armv6l.tar.gz
 rm go1.16.linux-armv6l.tar.gz
 mv go/* .
