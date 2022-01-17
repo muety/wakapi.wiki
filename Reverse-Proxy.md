@@ -8,10 +8,10 @@ See [Caddyfile](https://github.com/muety/wakapi/blob/master/Caddyfile) as an exa
 When wanting to run a Wakapi under a sub-path of a domain (e.g. `example.org/wakapi`), configuration varies slightly. Here is an exemplary Caddyfile excerpt.
 
 ```Caddyfile
-example.org/wakapi {
-    # optionally include other configuration options, like security headers, logging, server push, ...
-
+example.org {
     route /wakapi* {
+        # optionally include other configuration options, like security headers, logging, server push, ...
+
         uri strip_prefix /wakapi
         reverse_proxy http://localhost:3000
     }
