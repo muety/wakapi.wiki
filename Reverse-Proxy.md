@@ -1,26 +1,24 @@
 These examples show how to run Wakapi behind a reverse, which is the recommended way of exposing your instance to the public. It assumes the Wakapi server listens on `127.0.0.1:3000` and you are using Let's Encrypt for SSL certificates.
 
 ## Caddy 2 (recommended)
-```
-wakapi.example.org {
-  encode gzip
-  header * Strict-Transport-Security "max-age=2592000; includeSubDomains"
-  reverse_proxy http://localhost:3000
+### With standalone domain
+See [Caddyfile](https://github.com/muety/wakapi/blob/master/Caddyfile) as an example.
 
-  # Optional: HTTP/2 server push for static assets
+### With subpath
+When wanting to run a Wakapi under a sub-path of a domain (e.g. `example.org/wakapi`), configuration varies slightly. Here is an exemplary Caddyfile excerpt.
 
-  @api path_regexp "^/api.*"
-  @notapi not path_regexp "^/api.*"
+```Caddyfile
+example.org/wakapi {
+    # optionally include other configuration options, like security headers, logging, server push, ...
 
-  push @notapi /assets/app.css
-  push @notapi /assets/vendor/roboto.css
-  push @notapi /assets/vendor/tailwind.dist.css
-  push @notapi /assets/vendor/seedrandom.min.js
-  push @notapi /assets/vendor/Chart.bundle.min.js
-  push @notapi /assets/vendor/roboto-latin.woff2
-  push @notapi /assets/images/logo.svg
+    route /wakapi* {
+        uri strip_prefix /wakapi
+        reverse_proxy http://localhost:3000
+    }
 }
 ```
+
+In addition, you need to set `WAKAPI_BASE_PATH` (or `server.base_path`, respectively) to the sub-path, in this case `/wakapi`.
 
 ## nginx
 ```nginx
