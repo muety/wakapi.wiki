@@ -1,14 +1,14 @@
-Contributed by [@nck974](https://github.com/nck974) in [#150](https://github.com/muety/wakapi/issues/150).
+Contributed by [@nck974](https://github.com/nck974) in #150, #353.
 
 ## Setup
 ```bash
 # Installing go for example in /usr/local/go
 apt install build-essential
 export GO111MODULE=on
-wget https://golang.org/dl/go1.16.linux-armv6l.tar.gz
+wget https://go.dev/dl/go1.18.linux-armv6l.tar.gz
 # or newest golang arm version from https://golang.org/dl/
-tar xvf go1.16.linux-armv6l.tar.gz
-rm go1.16.linux-armv6l.tar.gz
+tar xvf go1.18.linux-armv6l.tar.gz
+rm go1.18.linux-armv6l.tar.gz
 mv go/* .
 rmdir go
 vim ~/.profile
