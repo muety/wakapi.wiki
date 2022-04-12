@@ -1,4 +1,4 @@
-Contributed by [@nck974](https://github.com/nck974) in #150, #353.
+Contributed by [@nck974](https://github.com/nck974) in [#150](https://github.com/muety/wakapi/issues/150), [#353](https://github.com/muety/wakapi/issues/353).
 
 ## Setup
 ```bash
