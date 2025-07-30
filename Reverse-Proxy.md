@@ -2,7 +2,7 @@ These examples show how to run Wakapi behind a reverse, which is the recommended
 
 ## Caddy 2 (recommended)
 ### With standalone domain
-See [Caddyfile](https://github.com/muety/wakapi/blob/master/Caddyfile) as an example.
+See [Caddyfile](https://github.com/muety/wakapi/blob/master/etc/Caddyfile) as an example.
 
 ### With subpath
 When wanting to run a Wakapi under a sub-path of a domain (e.g. `example.org/wakapi`), configuration varies slightly. Here is an exemplary Caddyfile excerpt.
