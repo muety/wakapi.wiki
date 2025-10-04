@@ -7,7 +7,7 @@ Please don't set your expectations too high or put any pressure. Wakapi is for f
 Be indulgent if your feature request or PR gets rejected. While we're open for suggestions of all kinds, **Wakapi is ultimately maintained by @muety** (me) as the author and core contributor. Even if a feature- or change request may objectively be sensible, I still reserve to have the final say (sorry :v:).
 
 ## Ask first, then code
-Please do not submit a PR out of the blue. Before submitting a PR and requesting a review, please file an issue first and spark a discussion about your intended change. 
+Please do not submit a PR out of the blue. Before submitting a PR and requesting a review, please file an issue first and spark a discussion about your intended change. If you intend to submit a PR for an already existing issue (feature request or bug), please still leave a comment in that issue first to signal your interest for implementing it. It's not uncommon that issue, despite being still open, have become obsolete in the meanwhile and you shouldn't be wasting your time with something that's potentially not of need anymore.
 
 ## Minimalism
 In accordance with our [design goals](https://github.com/muety/wakapi/wiki/Design-Goals), try to keep things as minimalist as possible ([KISS](https://en.wikipedia.org/wiki/KISS_principle)). Don't over-engineer things. Use the standard library as extensively as possible and only pull in new dependencies if they are really needed.
