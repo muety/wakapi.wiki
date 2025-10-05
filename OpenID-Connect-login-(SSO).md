@@ -23,6 +23,8 @@ security:
 ## Providers
 Here's a list of common providers including links to their documentation and OIDC base endpoints.
 
+Note: While **GitHub** supports OAuth 2.0 in general, it unfortunately does not support acting as an OpenID Connect provider.
+
 ### Codeberg
 * https://forgejo.org/docs/v8.0/user/oauth2-provider/#using-codeberg-as-an-authentication-source
 * https://codeberg.org/.well-known/openid-configuration
