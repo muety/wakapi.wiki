@@ -4,7 +4,7 @@ After [#33](https://github.com/muety/wakapi/issues/33 ) is done, Wakapi supports
 You can configure one or more via the YAML configuration file or using environment variables. Follow the respective provider's instructions to get client ID and -secret. When you register your Wakapi instance as a new application with the provider, make sure to apply these settings:
 
 * **Scopes:** `openid`, `profile`, `email`
-* **Redirect URL:** `https://<your-wakapi-instance>/oidc/<provider>/callback
+* **Redirect URL:** `https://<your-wakapi-instance>/oidc/<provider>/callback`
     * _Note: The `<provider>` is the name of the provider in your config, e.g. `gitlab`, `google`, ..._
 
 ### Config example
