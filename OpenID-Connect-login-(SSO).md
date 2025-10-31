@@ -1,7 +1,7 @@
 After [#33](https://github.com/muety/wakapi/issues/33 ) is done, Wakapi supports external authentication providers via OpenID Connect (OIDC). This way, users can benefit from single sign-on (SSO) and won't have to create a local account using e-mail address and password. Authentication is entirely delegated to the upstream provider. OIDC can be used for login _and_ signup, that is, for new users, a new Wakapi account will be created upon first login.
 
 ## Setup
-You can configure one or more via the YAML configuration file (configuration via environment variables is currently not supported, yet). Follow the respective provider's instructions to get client ID and -secret. When you register your Wakapi instance as a new application with the provider, make sure to apply these settings:
+You can configure one or more via the YAML configuration file or using environment variables. Follow the respective provider's instructions to get client ID and -secret. When you register your Wakapi instance as a new application with the provider, make sure to apply these settings:
 
 * **Scopes:** `openid`, `profile`, `email`
 * **Redirect URL:** `https://<your-wakapi-instance>/oidc/<provider>/callback
