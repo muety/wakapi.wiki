@@ -14,6 +14,7 @@ security:
   # ...
   oidc:
     - name: codeberg
+      display_name: Codeberg
       client_id: <your oauth2 client id>
       client_secret: <your oauth2 client secret>
       endpoint: https://codeberg.org
