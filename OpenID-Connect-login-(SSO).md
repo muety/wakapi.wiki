@@ -12,6 +12,7 @@ You can configure one or more via the YAML configuration file or using environme
 # ...
 security:
   # ...
+  oidc_allow_signup: true
   oidc:
     - name: codeberg
       display_name: Codeberg
@@ -19,6 +20,17 @@ security:
       client_secret: <your oauth2 client secret>
       endpoint: https://codeberg.org
 # ...
+```
+
+### Environment config example
+```yaml
+environment:
+  - "WAKAPI_OIDC_ALLOW_SIGNUP=true"
+  - "WAKAPI_OIDC_PROVIDERS_0_NAME=codeberg"
+  - "WAKAPI_OIDC_PROVIDERS_0_DISPLAY_NAME=Codeberg"
+  - "WAKAPI_OIDC_PROVIDERS_0_CLIENT_ID=<your oauth2 client id>"
+  - "WAKAPI_OIDC_PROVIDERS_0_CLIENT_SECRET=<your oauth2 client secret>"
+  - "WAKAPI_OIDC_PROVIDERS_0_ENDPOINT=https://codeberg.org"
 ```
 
 ## Providers
@@ -49,3 +61,35 @@ Note: While **GitHub** supports OAuth 2.0 in general, it unfortunately does not 
 ### Authentik (self-hosted)
 * https://docs.goauthentik.io/add-secure-apps/providers/oauth2/
 * Also see [#857](https://github.com/muety/wakapi/issues/857#issuecomment-3444853735) for details
+
+## Migration from local accounts to OIDC
+
+This section describes how existing local user accounts can be migrated to OIDC-based authentication.
+
+At the moment, there is no automated or user-friendly way to migrate users. The migration requires direct access to the database, and several manual steps must be performed for each individual user.
+
+For additional context, see @muety in [#858](https://github.com/muety/wakapi/issues/858#issuecomment-3471986025).
+
+### Migration Steps
+
+> [!IMPORTANT]  
+> You may need to temporarily change or remove the email address of the existing user, as email addresses must be unique across all users.
+
+1. Register a new user via OIDC
+
+2. Copy the `auth_type` and `sub` fields from the new user to the existing user
+
+   ```sql
+   update users
+   set auth_type = (select q.auth_type from (select auth_type from users where id = '<new user id>') as q),
+       sub       = (select q.sub from (select sub from users where id = '<new user id>') as q)
+   where id = '<old user id>';
+   ```
+
+3. Delete the newly created OIDC user
+
+   ```sql
+   delete from users where id = '<new user id>';
+   ```
+
+After completing these steps, you will be able to log in to the existing account using OIDC authentication.
