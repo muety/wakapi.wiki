@@ -58,6 +58,10 @@ Note: While **GitHub** supports OAuth 2.0 in general, it unfortunately does not 
 * https://developer.okta.com/docs/guides/sign-in-overview/main/
 * https://your-okta-domain/.well-known/openid-configuration
 
+### Kanidm (self-hosted)
+* https://muetsch.io/openid-connect-login-for-wakapi-with-kanidm.html
+* https://your-kanidm-domain/oauth2/openid/wakapi
+
 ### Authentik (self-hosted)
 * https://docs.goauthentik.io/add-secure-apps/providers/oauth2/
 * Also see [#857](https://github.com/muety/wakapi/issues/857#issuecomment-3444853735) for details
