@@ -24,3 +24,16 @@ Then, run (you'll need Go for this):
 ```bash
 go run dbmigrate.go -config migrate.yml
 ```
+
+## Troubleshooting
+When migrating to a Postgres database, you likely will need to update the sequence number for the `heartbeats` table, which you can achieve by running the following SQL command:
+
+```sql
+SELECT MAX(id) + 1 AS number_to_enter FROM heartbeats;
+```
+
+Followed by the below command where you replace `<OUTPUT>` with the number that has just been output.
+
+```sql
+ALTER SEQUENCE heartbeats_id_seq RESTART WITH <OUTPUT>;
+```
