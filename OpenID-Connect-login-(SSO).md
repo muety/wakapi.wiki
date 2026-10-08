@@ -83,12 +83,18 @@ For additional context, see @muety in [#858](https://github.com/muety/wakapi/iss
 
 2. Copy the `auth_type` and `sub` fields from the new user to the existing user
 
-   ```sql
-   update users
-   set auth_type = (select q.auth_type from (select auth_type from users where id = '<new user id>') as q),
-       sub       = (select q.sub from (select sub from users where id = '<new user id>') as q)
-   where id = '<old user id>';
-   ```
+    ```sql
+    update users
+    set auth_type = (select q.auth_type from (select auth_type from users where id = '<new_user>') as q)
+    where id = '<old_user>';
+
+    -- set dummy value to work around unique constraints
+    update users set auth_type = '' where id = '<new_user>';
+
+    update users
+    set sub = (select q.sub from (select sub from users where id = '<new_user>') as q)
+    where id = '<old_user>';
+    ```
 
 3. Delete the newly created OIDC user
 
